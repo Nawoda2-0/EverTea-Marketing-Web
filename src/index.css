@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  overflow-y: scroll;  /* Ensures scrolling works */
+  scrollbar-width: none; /* Hides scrollbar in Firefox */
+  -ms-overflow-style: none; /* Hides scrollbar in IE/Edge */
+  @apply bg-gray-900;
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Hides scrollbar in Chrome, Safari, and Edge */
+}
+
+body {
+  @apply text-gray-300;
+
+}
+
+.card-hover {
+  @apply transition-all duration-500 hover:shadow-emerald-500/20 hover:-translate-y-2;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.animated-bg {
+  background: linear-gradient(45deg, #064e3b25 25%, transparent 25%) -50px 0,
+              linear-gradient(-45deg, #064e3b25 25%, transparent 25%) -50px 0,
+              linear-gradient(45deg, transparent 75%, #064e3b25 75%),
+              linear-gradient(-45deg, transparent 75%, #064e3b25 75%);
+  background-size: 100px 100px;
+  animation: gradient-animation 20s linear infinite;
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 500px 0, 500px 0, 500px 0, 500px 0;
+  }
+}
+
+.floating {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.glow {
+  box-shadow: 0 0 20px theme('colors.emerald.500' / 20%);
+}
+
